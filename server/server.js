@@ -5,6 +5,9 @@ import connectDB from "./config/mongodb.js"
 import { clerkMiddleware } from '@clerk/express'
 import clerkWebhooks from "./controllers/ClerkWebhook.js"
 import userRouter from "./routes/userRoutes.js"
+import productRoutes from "./routes/productRoute.js" 
+import orderRoutes from "./routes/orderRoutes.js"
+import chatbotRoutes from "./routes/chatbotRoutes.js"
 
 const port = process.env.PORT || 3000 // Define server port
 
@@ -22,6 +25,9 @@ app.use("/api/clerk", clerkWebhooks)
 
 // Define API routes
 app.use('/api/user', userRouter) // Routes for User functionality
+app.use('/api/products', productRoutes)
+app.use('/api/order', orderRoutes)
+app.use('/api/chat', chatbotRoutes) 
 
 
 //Route endpoint to check API status
