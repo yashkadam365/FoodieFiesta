@@ -4,6 +4,7 @@ import "dotenv/config"
 import connectDB from "./config/mongodb.js"
 import { clerkMiddleware } from '@clerk/express'
 import clerkWebhooks from "./controllers/ClerkWebhook.js"
+import userRouter from "./routes/userRoutes.js"
 
 const port = process.env.PORT || 3000 // Define server port
 
@@ -18,6 +19,9 @@ app.use(clerkMiddleware())
 
 // API to listen clerk webhooks
 app.use("/api/clerk", clerkWebhooks)
+
+// Define API routes
+app.use('/api/user', userRouter) // Routes for User functionality
 
 
 //Route endpoint to check API status
