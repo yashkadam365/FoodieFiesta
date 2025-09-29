@@ -1,25 +1,45 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import { useCart } from '../components/CartContext';
-import { useOrders } from '../components/OrderContext'; // Import OrderContext
-import { assets, dummyProducts } from '../assets/data';
+import { useOrders } from '../components/OrderContext';
+import { assets } from '../assets/data.js';
 import AddressPopup from '../components/AddressPopup';
-
-// Helper to look up full product details
-const getProductById = (id) => dummyProducts.find(p => p._id === id);
 
 const Cart = () => {
     const { cartItems, updateCartItems } = useCart();
-    const { placeOrder } = useOrders(); // Get placeOrder function
+    const { placeOrder } = useOrders();
     const navigate = useNavigate();
+
+    // State for products data fetched from API
+    const [productsData, setProductsData] = useState([]);
+    const [loadingProducts, setLoadingProducts] = useState(true);
 
     // Address popup state
     const [isAddressPopupOpen, setIsAddressPopupOpen] = useState(false);
     const [savedAddress, setSavedAddress] = useState(null);
     const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('Cash On Delivery');
 
-    // --- Calculations ---
+    // Fetch products data when component mounts
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const response = await axios.get('http://localhost:3000/api/products');
+                setProductsData(response.data);
+                setLoadingProducts(false);
+            } catch (err) {
+                console.error("Failed to fetch products:", err);
+                setLoadingProducts(false);
+            }
+        };
 
+        fetchProducts();
+    }, []);
+
+    // Helper to look up full product details
+    const getProductById = (id) => productsData.find(p => p._id === id);
+
+    // --- Calculations ---
     const subtotal = useMemo(() => 
         cartItems.reduce((total, item) => total + (item.pricePerItem * item.quantity), 0),
         [cartItems]
@@ -35,7 +55,6 @@ const Cart = () => {
     const uniqueItemsCount = cartItems.length;
 
     // --- Handlers ---
-    
     const updateQuantity = (productId, sizeKey, delta) => {
         const newCartItems = cartItems.map(item => {
             if (item.productId === productId && item.sizeKey === sizeKey) {
@@ -66,7 +85,6 @@ const Cart = () => {
         setIsAddressPopupOpen(false);
     };
 
-    // Updated proceed to order handler
     const handleProceedToOrder = () => {
         if (!savedAddress) {
             alert('Please add a delivery address before proceeding.');
@@ -79,16 +97,9 @@ const Cart = () => {
             return;
         }
 
-        // Place the order using OrderContext
         const orderId = placeOrder(cartItems, savedAddress, totalAmount, selectedPaymentMethod);
-        
-        // Clear the cart
         updateCartItems([]);
-        
-        // Show success message
         alert(`Order placed successfully! Order ID: ${orderId}`);
-        
-        // Navigate to orders page to see the new order
         navigate('/my-orders');
     };
 
@@ -99,18 +110,37 @@ const Cart = () => {
     };
 
     // --- Product Detail Row Component ---
-
     const CartItemRow = ({ item }) => {
         const productDetails = getProductById(item.productId);
-        if (!productDetails) return null;
+        
+        if (!productDetails) {
+            return (
+                <div className="flex items-center py-4 border-b border-gray-200 text-sm">
+                    <div className="flex w-[60%] items-center space-x-4">
+                        <img src={assets.logoImg} alt="Product" className="w-16 h-16 object-cover rounded-full shadow-md" />
+                        <div className="flex-grow">
+                            <h5 className="font-semibold text-gray-800">Loading product...</h5>
+                            <p className="text-xs text-gray-500">Size: {item.sizeKey}</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
 
         const itemTotal = item.pricePerItem * item.quantity;
+        const imageBaseUrl = 'http://localhost:3000';
+        const imagePathFromDB = productDetails.images?.[0];
+        const imageSrc = imagePathFromDB ? `${imageBaseUrl}${imagePathFromDB}` : assets.logoImg;
 
         return (
             <div className="flex items-center py-4 border-b border-gray-200 text-sm">
-                
                 <div className="flex w-[60%] items-center space-x-4">
-                    <img src={productDetails.images[0]} alt={productDetails.title} className="w-16 h-16 object-cover rounded-full shadow-md" />
+                    <img 
+                        src={imageSrc} 
+                        alt={productDetails.title} 
+                        className="w-16 h-16 object-cover rounded-full shadow-md"
+                        onError={(e) => { e.target.src = assets.logoImg; }}
+                    />
                     <div className="flex-grow">
                         <h5 className="font-semibold text-gray-800">{productDetails.title}</h5>
                         <p className="text-xs text-gray-500">Size: {item.sizeKey}</p>
@@ -151,8 +181,17 @@ const Cart = () => {
     };
 
     // --- Render ---
+    const headerOffsetStyle = "pt-32 pb-10 lg:pt-40";
 
-    const headerOffsetStyle = "pt-32 pb-10 lg:pt-40"; 
+    if (loadingProducts) {
+        return (
+            <div className={`bg-[color:var(--color-primary)] min-h-screen ${headerOffsetStyle}`}>
+                <div className="max-padd-container text-center">
+                    <h1 className="text-2xl font-bold text-gray-800">Loading cart...</h1>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <>

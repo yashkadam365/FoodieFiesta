@@ -16,6 +16,8 @@ await connectDB() // estabilish connection to the database
 const app = express() // initialize express application
 app.use(cors()) // enable Cross-Origin Resource sharing
 
+app.use(express.static('public'));
+
 // Middleware setup
 app.use(express.json()) // Enable JSON request body parsing
 app.use(clerkMiddleware())

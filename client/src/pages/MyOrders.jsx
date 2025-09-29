@@ -1,14 +1,10 @@
-import React from 'react';
-import { assets, dummyProducts } from '../assets/data';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { assets } from '../assets/data.js';
 import { useNavigate } from 'react-router-dom';
 import { SignedIn, SignedOut } from "@clerk/clerk-react"; 
 import { Link } from 'react-router-dom';
-import { useOrders } from '../components/OrderContext'; // Import OrderContext
-
-// Helper function to find a product by its ID
-const getProductById = (productId) => {
-    return dummyProducts.find(p => p._id === productId);
-};
+import { useOrders } from '../components/OrderContext';
 
 // Helper to format date string
 const formatDate = (isoString) => {
@@ -18,15 +14,22 @@ const formatDate = (isoString) => {
 };
 
 // --- Order Card Component ---
-const OrderCard = ({ order }) => {
+const OrderCard = ({ order, productsData }) => {
     const navigate = useNavigate();
+    
+    // Helper function to find a product by its ID
+    const getProductById = (productId) => {
+        return productsData.find(p => p._id === productId);
+    };
     
     // Get details of the first item to display on the main card body
     const firstItem = order.items?.[0] || {}; 
     const productDetails = getProductById(firstItem.productId);
     
-    // Use first product's details for the image and title preview, using fallbacks
-    const imageSrc = productDetails ? productDetails.images[0] : assets.logoImg;
+    // Image path handling
+    const imageBaseUrl = 'http://localhost:3000';
+    const imagePathFromDB = productDetails?.images?.[0];
+    const imageSrc = imagePathFromDB ? `${imageBaseUrl}${imagePathFromDB}` : assets.logoImg;
     const itemTitle = productDetails ? productDetails.title : 'Item Details Unavailable';
     
     // Determine status color for the badge
@@ -42,7 +45,7 @@ const OrderCard = ({ order }) => {
     // Calculate display values from actual order data
     const itemPrice = firstItem.pricePerItem || 0;
     const itemQuantity = firstItem.quantity || 0;
-    const itemSize = firstItem.size || 'N/A';
+    const itemSize = firstItem.sizeKey || 'N/A';
     const orderAmount = order.amount || 0;
     const orderID = order._id || 'N/A';
     
@@ -55,7 +58,12 @@ const OrderCard = ({ order }) => {
             {/* Top Row: Main Item Preview */}
             <div className="flex items-start justify-between">
                 <div className='flex items-center gap-4'>
-                    <img src={imageSrc} alt={itemTitle} className="w-16 h-16 object-cover rounded-md shadow-md" />
+                    <img 
+                        src={imageSrc} 
+                        alt={itemTitle} 
+                        className="w-16 h-16 object-cover rounded-md shadow-md"
+                        onError={(e) => { e.target.src = assets.logoImg; }}
+                    />
                     <div>
                         <h3 className="text-lg font-bold text-gray-800">{itemTitle}</h3>
                         
@@ -120,7 +128,27 @@ const OrderCard = ({ order }) => {
 // --- CORE MY ORDERS PAGE ---
 const MyOrders = () => {
     const navigate = useNavigate();
-    const { orders } = useOrders(); // Get orders from context
+    const { orders } = useOrders();
+    
+    // State for products data
+    const [productsData, setProductsData] = useState([]);
+    const [loadingProducts, setLoadingProducts] = useState(true);
+    
+    // Fetch products data when component mounts
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const response = await axios.get('http://localhost:3000/api/products');
+                setProductsData(response.data);
+                setLoadingProducts(false);
+            } catch (err) {
+                console.error("Failed to fetch products:", err);
+                setLoadingProducts(false);
+            }
+        };
+
+        fetchProducts();
+    }, []);
     
     // Style adjustment for header overlap
     const headerOffsetStyle = "pt-32 pb-10 lg:pt-40"; 
@@ -134,21 +162,29 @@ const MyOrders = () => {
 
                 {/* Content Protected by Clerk SignedIn Component */}
                 <SignedIn>
-                    {/* Display real orders from OrderContext */}
-                    {Array.isArray(orders) && orders.length > 0 ? (
-                        <div className="space-y-6">
-                            {orders.map(order => (
-                                <OrderCard key={order._id} order={order} />
-                            ))}
+                    {loadingProducts ? (
+                        <div className="bg-white p-10 rounded-xl shadow-lg text-center">
+                            <p className="text-gray-600">Loading orders...</p>
                         </div>
                     ) : (
-                        <div className="bg-white p-10 rounded-xl shadow-lg text-center">
-                            <h3 className="text-xl font-semibold text-gray-700 mb-4">No Orders Found</h3>
-                            <p className="text-gray-500 mb-6">Looks like you haven't placed any orders yet. Time to explore the menu!</p>
-                            <Link to="/menu" className="inline-block bg-[color:var(--color-solid)] text-white py-2 px-6 rounded-lg hover:bg-[color:var(--color-solidOne)] transition-colors">
-                                View Menu
-                            </Link>
-                        </div>
+                        <>
+                            {/* Display real orders from OrderContext */}
+                            {Array.isArray(orders) && orders.length > 0 ? (
+                                <div className="space-y-6">
+                                    {orders.map(order => (
+                                        <OrderCard key={order._id} order={order} productsData={productsData} />
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className="bg-white p-10 rounded-xl shadow-lg text-center">
+                                    <h3 className="text-xl font-semibold text-gray-700 mb-4">No Orders Found</h3>
+                                    <p className="text-gray-500 mb-6">Looks like you haven't placed any orders yet. Time to explore the menu!</p>
+                                    <Link to="/menu" className="inline-block bg-[color:var(--color-solid)] text-white py-2 px-6 rounded-lg hover:bg-[color:var(--color-solidOne)] transition-colors">
+                                        View Menu
+                                    </Link>
+                                </div>
+                            )}
+                        </>
                     )}
                 </SignedIn>
 

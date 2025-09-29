@@ -1,35 +1,40 @@
+// server/middleware/authMiddleware.js (FIXED)
+
 import User from "../models/User.js"
 
-
-export const authUser = async (requestAnimationFrame, resizeBy, next)=>{
+// FIX: The function signature must be (req, res, next)
+export const authUser = async (req, res, next)=>{
     try {
+        // req is now correctly defined
         const {userId} = req.auth() 
+        
         if(!userId){
-            return res.json({success:false, message: "Not authorised"})
+            // res is now correctly defined
+            return res.status(401).json({success:false, message: "Not authorised: Missing User ID"})
         }
 
         let user = await User.findById(userId)
         if(!user){
-            return res.json({success:false, message: "Not Authorised"})
+            return res.status(404).json({success:false, message: "Not Authorised: User not found in DB"})
         }
 
-        // auto promote to owner if email matches env-owner-email
+        // --- Role Logic (assuming you uncommented this later) ---
         /*
         const ownerEmail = process.env.ADMIN_EMAIL
         const newRole = ownerEmail && user.email === ownerEmail ? "owner" : "user"
-        */
 
         if(user.role !== newRole){
-            // return the updated doc immediately
             user = await User.findByIdAndUpdate(userId, {role: newRole}, {new: true})
         }
-
+        */
+        
         req.user = user
         next()
 
     } catch (error) {
-        console.log(error)
-        return res.json({success:false, message: error.message})
+        console.error("Auth Middleware Crash:", error)
+        // Ensure you return a status code in the catch block
+        return res.status(500).json({success:false, message: error.message}) 
     }
 }
 

@@ -2,7 +2,7 @@ export const products = [
   {
     
     title: "Spicy Chicken Curry",
-    images: ["images/product_1.png", "images/product_5.png", "images/product_4.png", "images/product_8.png"],
+    images: ["/images/product_1.png", "/images/product_5.png", "/images/product_4.png", "/images/product_8.png"],
     price: { H: 5, F: 10 },
     description:
       "Our Spicy Chicken Curry, made with tender chicken pieces cooked in a flavorful blendEnjoy of spices.",
@@ -16,7 +16,7 @@ export const products = [
   {
     
     title: "Vegetarian Chickpea Curry",
-    images: ["images/product_2.png"],
+    images: ["/images/product_2.png"],
     price: { H: 10, F: 20 },
     description:
       "Our Vegetarian Chickpea Curry is a hearty dish made with tender chickpeas simmered in a rich tomato-based sauce.",
@@ -30,7 +30,7 @@ export const products = [
   {
     
     title: "Beef Vindaloo",
-    images: ["images/product_3.png"],
+    images: ["/images/product_3.png"],
     price: { H: 20, F: 30 },
     description:
       "Experience the fiery taste of our Beef Vindaloo, a traditional Goan dish with a spicy and tangy sauce.",
@@ -44,7 +44,7 @@ export const products = [
   {
     
     title: "Creamy Paneer Butter Masala",
-    images: ["images/product_4.png"],
+    images: ["/images/product_4.png"],
     price: { H: 15, F: 20 },
     description:
       "Our Creamy Paneer Butter Masala features soft paneer cubes cooked in a rich and creamy tomato gravy.",
@@ -58,7 +58,7 @@ export const products = [
   {
     
     title: "Lamb Rogan Josh",
-    images: ["images/product_5.png"],
+    images: ["/images/product_5.png"],
     price: { H: 5, F: 10 },
     description:
       "Try our Lamb Rogan Josh, a traditional Kashmiri dish with tender lamb in a fragrant curry sauce.",
@@ -72,7 +72,7 @@ export const products = [
   {
     
     title: "Fish Curry with Coconut Milk",
-    images: ["images/product_6.png"],
+    images: ["/images/product_6.png"],
     price: { H: 10, F: 20 },
     description:
       "Delight in our Fish Curry, made with fresh fish fillets simmered in a creamy coconut milk sauce.",
@@ -86,7 +86,7 @@ export const products = [
   {
     
     title: "Egg Curry with Spices",
-    images: ["images/product_7.png"],
+    images: ["/images/product_7.png"],
     price: { H: 5, F: 10 },
     description:
       "Our Egg Curry is a simple yet flavorful dish, featuring boiled eggs cooked in a spiced gravy.",
@@ -100,7 +100,7 @@ export const products = [
   {
     
     title: "Mutton Korma",
-    images: ["images/product_8.png"],
+    images: ["/images/product_8.png"],
     price: { H: 15, F: 20 },
     description:
       "Savor our Mutton Korma, a royal dish made with tender mutton pieces in a rich, creamy sauce.",
@@ -116,7 +116,7 @@ export const products = [
   {
     
     title: "Margherita Pizza",
-    images: ["images/product_9.png"],
+    images: ["/images/product_9.png"],
     price: { S: 30, M: 35, L: 40, XL: 45 },
     description:
       "Our Margherita Pizza is a classic, topped with fresh mozzarella, tomatoes, and basil.",
@@ -130,7 +130,7 @@ export const products = [
   {
     
     title: "Pepperoni Pizza",
-    images: ["images/product_10.png"],
+    images: ["/images/product_10.png"],
     price: { S: 30, M: 35, L: 40, XL: 45 },
     description:
       "Enjoy our Pepperoni Pizza, loaded with spicy pepperoni slices on a bed of melted cheese.",
@@ -144,7 +144,7 @@ export const products = [
   {
     
     title: "BBQ Chicken Pizza",
-    images: ["images/product_11.png"],
+    images: ["/images/product_11.png"],
     price: { S: 30, M: 35, L: 40, XL: 45 },
     description:
       "Try our BBQ Chicken Pizza, topped with tender chicken pieces, BBQ sauce, and red onions.",
@@ -158,7 +158,7 @@ export const products = [
   {
     
     title: "Vegetarian Pizza",
-    images: ["images/product_12.png"],
+    images: ["/images/product_12.png"],
     price: { S: 30, M: 35, L: 40, XL: 45 },
     description:
       "Our Vegetarian Pizza is a colorful mix of bell peppers, onions, mushrooms, and olives on a cheese base.",
@@ -172,7 +172,7 @@ export const products = [
   {
     
     title: "Hawaiian Pizza",
-    images: ["images/product_13.png"],
+    images: ["/images/product_13.png"],
     price: { S: 30, M: 35, L: 40, XL: 45 },
     description:
       "Savor the sweet and savory taste of our Hawaiian Pizza, topped with ham and pineapple.",
@@ -186,7 +186,7 @@ export const products = [
   {
     
     title: "Four Cheese Pizza",
-    images: ["images/product_14.png"],
+    images: ["/images/product_14.png"],
     price: { S: 30, M: 35, L: 40, XL: 45 },
     description:
       "Indulge in our Four Cheese Pizza, featuring a blend of mozzarella, cheddar, parmesan, and blue cheese.",
@@ -200,7 +200,7 @@ export const products = [
   {
     
     title: "Spicy Sausage Pizza",
-    images: ["images/product_15.png"],
+    images: ["/images/product_15.png"],
     price: { S: 30, M: 35, L: 40, XL: 45 },
     description:
       "Our Spicy Sausage Pizza is topped with hot sausage, peppers, and onions for a fiery kick.",
@@ -214,7 +214,7 @@ export const products = [
   {
     
     title: "Mushroom Truffle Pizza",
-    images: ["images/product_16.png"],
+    images: ["/images/product_16.png"],
     price: { S: 30, M: 35, L: 40, XL: 45 },
     description:
       "Experience the earthy flavors of our Mushroom Truffle Pizza, topped with sautéed mushrooms and truffle oil.",
@@ -230,7 +230,7 @@ export const products = [
   {
     
     title: "Chicken Biryani",
-    images: ["images/product_17.png"],
+    images: ["/images/product_17.png"],
     price: { H: 15, F: 20 },
     description:
       "Our Chicken Biryani is a fragrant rice dish, made with tender chicken pieces and aromatic spices.",
@@ -244,7 +244,7 @@ export const products = [
   {
     
     title: "Vegetable Fried Rice",
-    images: ["images/product_18.png"],
+    images: ["/images/product_18.png"],
     price: { H: 15, F: 20 },
     description:
       "Enjoy our Vegetable Fried Rice, a mix of rice, fresh vegetables, and soy sauce for a tasty meal.",
@@ -258,7 +258,7 @@ export const products = [
   {
     
     title: "Prawn Pilaf",
-    images: ["images/product_19.png"],
+    images: ["/images/product_19.png"],
     price: { H: 15, F: 20 },
     description:
       "Savor our Prawn Pilaf, a flavorful rice dish with prawns cooked in a fragrant broth.",
@@ -272,7 +272,7 @@ export const products = [
   {
     
     title: "Beef Pulao",
-    images: ["images/product_20.png"],
+    images: ["/images/product_20.png"],
     price: { H: 15, F: 20 },
     description:
       "Our Beef Pulao is a hearty dish, featuring tender beef pieces cooked with aromatic basmati rice.",
@@ -286,7 +286,7 @@ export const products = [
   {
     
     title: "Mutton Biryani",
-    images: ["images/product_21.png"],
+    images: ["/images/product_21.png"],
     price: { H: 15, F: 20 },
     description:
       "Try our Mutton Biryani, a rich and flavorful rice dish made with tender mutton and spices.",
@@ -300,7 +300,7 @@ export const products = [
   {
     
     title: "Egg Fried Rice",
-    images: ["images/product_22.png"],
+    images: ["/images/product_22.png"],
     price: { H: 15, F: 20 },
     description:
       "Our Egg Fried Rice is a simple yet delicious dish, made with scrambled eggs and seasoned rice.",
@@ -314,7 +314,7 @@ export const products = [
   {
     
     title: "Lemon Rice",
-    images: ["images/product_23.png"],
+    images: ["/images/product_23.png"],
     price: { H: 15, F: 20 },
     description:
       "Enjoy the tangy taste of our Lemon Rice, made with fresh lemon juice, turmeric, and aromatic spices.",
@@ -328,7 +328,7 @@ export const products = [
   {
     
     title: "Shrimp Fried Rice",
-    images: ["images/product_24.png"],
+    images: ["/images/product_24.png"],
     price: { H: 15, F: 20 },
     description:
       "Our Shrimp Fried Rice is a tasty dish, featuring juicy shrimp stir-fried with seasoned rice.",
@@ -344,7 +344,7 @@ export const products = [
   {
     
     title: "Classic Chocolate Cake with Rich Ganache",
-    images: ["images/product_25.png"],
+    images: ["/images/product_25.png"],
     price: { H: 15, F: 20 },
     description:
       "Indulge in our Classic Chocolate Cake, made with layers of moist chocolate sponge and rich ganache.",
@@ -358,7 +358,7 @@ export const products = [
   {
     
     title: "Creamy Cheesecake with Fresh Berry Topping",
-    images: ["images/product_26.png"],
+    images: ["/images/product_26.png"],
     price: { H: 15, F: 20 },
     description:
       "Savor our Creamy Cheesecake, topped with a medley of fresh berries for a delightful finish.",
@@ -372,7 +372,7 @@ export const products = [
   {
     
     title: "Warm Apple Pie with Flaky Crust",
-    images: ["images/product_27.png"],
+    images: ["/images/product_27.png"],
     price: { H: 15, F: 20 },
     description:
       "Enjoy our Warm Apple Pie, filled with spiced apples and encased in a flaky, buttery crust.",
@@ -386,7 +386,7 @@ export const products = [
   {
     
     title: "Decadent Chocolate Brownie with Fudge Center",
-    images: ["images/product_28.png"],
+    images: ["/images/product_28.png"],
     price: { H: 15, F: 20 },
     description:
       "Treat yourself to our Decadent Chocolate Brownie, featuring a rich, fudgy center.",
@@ -400,7 +400,7 @@ export const products = [
   {
     
     title: "Light Lemon Tart with Buttery Crust",
-    images: ["images/product_29.png"],
+    images: ["/images/product_29.png"],
     price: { H: 15, F: 20 },
     description:
       "Relish our Light Lemon Tart, offering a tangy lemon filling in a crisp, buttery crust.",
@@ -414,7 +414,7 @@ export const products = [
   {
     
     title: "Velvety Chocolate Mousse with Whipped Cream",
-    images: ["images/product_30.png"],
+    images: ["/images/product_30.png"],
     price: { H: 15, F: 20 },
     description:
       "Experience the smooth texture of our Velvety Chocolate Mousse, topped with fresh whipped cream.",
@@ -428,7 +428,7 @@ export const products = [
   {
     
     title: "Creamy Panna Cotta with Berry Compote",
-    images: ["images/product_31.png"],
+    images: ["/images/product_31.png"],
     price: { H: 15, F: 20 },
     description:
       "Delight in our Creamy Panna Cotta, served with a luscious berry compote.",
@@ -442,7 +442,7 @@ export const products = [
   {
     
     title: "Traditional Tiramisu with Mascarpone Cream",
-    images: ["images/product_32.png"],
+    images: ["/images/product_32.png"],
     price: { H: 15, F: 20 },
     description:
       "Savor the flavors of Italy with our Traditional Tiramisu, layered with rich mascarpone cream.",
@@ -457,7 +457,7 @@ export const products = [
   {
     
     title: "Chilled Lemonade with Fresh Mint",
-    images: ["images/product_33.png"],
+    images: ["/images/product_33.png"],
     price: { H: 15, F: 20 },
     description:
       "Enjoy our Chilled Lemonade, infused with fresh mint for a refreshing twist on a classic drink.",
@@ -471,7 +471,7 @@ export const products = [
   {
     
     title: "Smooth Vanilla Milkshake",
-    images: ["images/product_34.png"],
+    images: ["/images/product_34.png"],
     price: { H: 15, F: 20 },
     description:
       "Indulge in our Smooth Vanilla Milkshake, made with creamy vanilla ice cream and fresh milk.",
@@ -485,7 +485,7 @@ export const products = [
   {
     
     title: "Tangy Orange Juice",
-    images: ["images/product_35.png"],
+    images: ["/images/product_35.png"],
     price: { H: 15, F: 20 },
     description:
       "Savor the taste of our Tangy Orange Juice, freshly squeezed from ripe oranges.",
@@ -499,7 +499,7 @@ export const products = [
   {
     
     title: "Rich Chocolate Milk",
-    images: ["images/product_36.png"],
+    images: ["/images/product_36.png"],
     price: { H: 15, F: 20 },
     description:
       "Treat yourself to our Rich Chocolate Milk, a perfect blend of cocoa and milk for a creamy delight.",
@@ -513,7 +513,7 @@ export const products = [
   {
     
     title: "Fruity Mango Smoothie",
-    images: ["images/product_37.png"],
+    images: ["/images/product_37.png"],
     price: { H: 15, F: 20 },
     description:
       "Relish our Fruity Mango Smoothie, made with fresh mangoes and yogurt for a healthy treat.",
@@ -527,7 +527,7 @@ export const products = [
   {
     
     title: "Refreshing Iced Tea",
-    images: ["images/product_38.png"],
+    images: ["/images/product_38.png"],
     price: { H: 15, F: 20 },
     description:
       "Experience the cool and refreshing taste of our Iced Tea, brewed with a hint of lemon.",
@@ -541,7 +541,7 @@ export const products = [
   {
     
     title: "Creamy Coffee Latte",
-    images: ["images/product_39.png"],
+    images: ["/images/product_39.png"],
     price: { H: 15, F: 20 },
     description:
       "Delight in our Creamy Coffee Latte, made with rich espresso and steamed milk.",
@@ -555,7 +555,7 @@ export const products = [
   {
     
     title: "Zesty Ginger Ale",
-    images: ["images/product_40.png"],
+    images: ["/images/product_40.png"],
     price: { H: 15, F: 20 },
     description:
       "Savor the spicy and refreshing taste of our Zesty Ginger Ale, perfect for any time of day.",
@@ -571,7 +571,7 @@ export const products = [
   {
     
     title: "Fresh Strawberries",
-    images: ["images/product_41.png"],
+    images: ["/images/product_41.png"],
     price: { H: 15, F: 20 },
     description:
       "Enjoy the sweet and juicy taste of our Fresh Strawberries, handpicked for your delight.",
@@ -585,7 +585,7 @@ export const products = [
   {
     
     title: "Crisp Green Apples",
-    images: ["images/product_42.png"],
+    images: ["/images/product_42.png"],
     price: { H: 15, F: 20 },
     description:
       "Savor the tart and refreshing taste of our Crisp Green Apples, perfect for snacking.",
@@ -599,7 +599,7 @@ export const products = [
   {
     
     title: "Tropical Pineapple Chunks",
-    images: ["images/product_43.png"],
+    images: ["/images/product_43.png"],
     price: { H: 15, F: 20 },
     description:
       "Delight in our Tropical Pineapple Chunks, bursting with sweet and tangy flavors.",
@@ -613,7 +613,7 @@ export const products = [
   {
     
     title: "Juicy Watermelon Slices",
-    images: ["images/product_44.png"],
+    images: ["/images/product_44.png"],
     price: { H: 15, F: 20 },
     description:
       "Cool down with our Juicy Watermelon Slices, perfect for a refreshing summer treat.",
@@ -627,7 +627,7 @@ export const products = [
   {
     
     title: "Sweet Red Grapes",
-    images: ["images/product_45.png"],
+    images: ["/images/product_45.png"],
     price: { H: 15, F: 20 },
     description:
       "Indulge in our Sweet Red Grapes, packed with natural sweetness and flavor.",
@@ -641,7 +641,7 @@ export const products = [
   {
     
     title: "Freshly Peeled Oranges",
-    images: ["images/product_46.png"],
+    images: ["/images/product_46.png"],
     price: { H: 15, F: 20 },
     description:
       "Enjoy the convenience of our Freshly Peeled Oranges, ready to eat and full of juicy goodness.",
@@ -655,7 +655,7 @@ export const products = [
   {
     
     title: "Ripe Banana Bunch",
-    images: ["images/product_47.png"],
+    images: ["/images/product_47.png"],
     price: { H: 15, F: 20 },
     description:
       "Our Ripe Banana Bunch is perfect for a quick snack or a healthy addition to your meals.",
@@ -669,7 +669,7 @@ export const products = [
   {
     
     title: "Exotic Mango Slices",
-    images: ["images/product_48.png"],
+    images: ["/images/product_48.png"],
     price: { H: 15, F: 20 },
     description:
       "Savor the rich and juicy taste of our Exotic Mango Slices, a perfect tropical treat.",

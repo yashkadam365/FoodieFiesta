@@ -9,14 +9,14 @@ const OrderSchema = new mongoose.Schema({
         {
             // Note: Since you're not building an Admin Panel, saving the basic product details (like name/price) here 
             // instead of just the product ID is often better for history/analytics. We stick to your schema's ref structure.
-            product: { type: String, required: true, ref: "Product" }, // Assumes we save the product ID string
+            product: { type: mongoose.Schema.Types.ObjectId, required: true, ref: "Product" }, 
             quantity: { type: Number, required: true },
             size: { type: String, required: true },
         }
     ],
     amount: { type: Number, required: true },
     // Store the address ID as a string ID
-    address: { type: String, required: true, ref: "Address" }, 
+    address: { type: mongoose.Schema.Types.ObjectId, required: true, ref: "Address" },
     status: { type: String, default: "Order Placed" },
     paymentMethod: { type: String, required: true },
     isPaid: { type: Boolean, default: false },
