@@ -213,5 +213,5 @@ User authentication is handled by Clerk, providing:
 - React and Node.js communities for excellent documentation
 
 
----
+
 
